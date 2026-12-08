@@ -17,7 +17,7 @@ SHELL := /bin/bash
 # installs, and a missing or stale .venv heals itself on the next make
 # invocation instead of dying inside an import.
 # Without uv on PATH, bare tools still work: the core has no dependencies,
-# but ruff/mypy/pytest must then come from the host.
+# but ruff/ty/pytest must then come from the host.
 UV_PRESENT := $(shell command -v uv >/dev/null 2>&1 && echo yes || echo no)
 
 # The shell scripts under scripts/ are a second language in the tree and
@@ -54,12 +54,12 @@ endif
 ifeq ($(UV_PRESENT),yes)
 PYTHON := uv run --locked $(UV_INTERPRETER) python3
 RUFF := uv run --locked $(UV_INTERPRETER) ruff
-MYPY := uv run --locked $(UV_INTERPRETER) mypy
+TY := uv run --locked $(UV_INTERPRETER) ty
 DEADEYE := uv run --locked $(UV_INTERPRETER) deadeye
 else
 PYTHON := python3
 RUFF := $(shell command -v ruff >/dev/null 2>&1 && echo ruff)
-MYPY := $(shell command -v mypy >/dev/null 2>&1 && echo mypy)
+TY := $(shell command -v ty >/dev/null 2>&1 && echo ty)
 DEADEYE := env PYTHONPATH=src $(PYTHON) -m deadeye
 endif
 
@@ -118,17 +118,17 @@ else
 endif
 
 typecheck:
-ifdef MYPY
-	$(MYPY) src scripts
+ifdef TY
+	$(TY) check src scripts
 else
 	@if [ -n "$${CI:-}" ]; then \
-		echo "ERROR: CI requires mypy; run scripts/bootstrap or: uv tool install mypy" >&2; \
+		echo "ERROR: CI requires ty; run scripts/bootstrap or: uv tool install ty==1.3.0" >&2; \
 		exit 1; \
 	else \
-		echo "WARNING: mypy not installed; type checking did NOT run." >&2; \
-		echo "         CI installs mypy and fails without it, so a green local run" >&2; \
+		echo "WARNING: ty not installed; type checking did NOT run." >&2; \
+		echo "         CI installs ty and fails without it, so a green local run" >&2; \
 		echo "         here can still fail the push. Install it:" >&2; \
-		echo "           scripts/bootstrap   (or: uv tool install mypy)" >&2; \
+		echo "           scripts/bootstrap   (or: uv tool install ty==1.3.0)" >&2; \
 	fi
 endif
 

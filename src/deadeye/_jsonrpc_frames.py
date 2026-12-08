@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from collections.abc import Callable, Iterable, Iterator
 from itertools import chain
-from typing import Any, TextIO, TypeVar
+from typing import Any, TextIO, TypeVar, cast
 
 __all__ = [
     "MAX_FRAME_BYTES",
@@ -67,6 +67,8 @@ def _split_stdio_frames(
     and those are the one piece carried into the next window.
     """
     empty: _Line = newline[:0]
+    # The delimiter and every retained chunk have the same text/bytes type.
+    join = cast("Callable[[list[_Line]], _Line]", empty.join)
     edge = len(newline) - 1
     segments: list[_Line] = []
     carried: _Line = empty
@@ -85,7 +87,8 @@ def _split_stdio_frames(
             return
         window = carried + chunk
         start = 0
-        index = window.find(newline)
+        find = cast("Callable[[_Line, int], int]", window.find)
+        index = find(newline, 0)
         while index >= 0:
             line = window[start:index]
             # The frame is every segment banked from earlier reads plus what
@@ -103,11 +106,11 @@ def _split_stdio_frames(
                 yield None
             else:
                 segments.append(line)
-                yield empty.join(segments)
+                yield join(segments)
                 segments = []
                 banked = 0
             start = index + len(newline)
-            index = window.find(newline, start)
+            index = find(newline, start)
         tail = window[start:]
         carried = tail[len(tail) - edge :] if edge else empty
         if len(tail) > edge:
@@ -126,7 +129,7 @@ def _split_stdio_frames(
         return
     if segments or carried:
         segments.append(carried)
-        yield empty.join(segments)
+        yield join(segments)
 
 
 def _frame_size(payload: bytes | str) -> int:
@@ -164,8 +167,10 @@ def iter_stdio_frames(source: Any, max_bytes: int) -> Iterator[bytes | str | Non
     first = read(READ_CHUNK_BYTES)
     if not first:
         return
-    newline: bytes | str = b"\n" if isinstance(first, bytes) else "\n"
-    yield from _split_stdio_frames(read, first, newline, max_bytes)
+    if isinstance(first, bytes):
+        yield from _split_stdio_frames(read, first, b"\n", max_bytes)
+    else:
+        yield from _split_stdio_frames(read, first, "\n", max_bytes)
 
 
 def write_frame(stdout: TextIO, frame: dict[str, Any]) -> None:

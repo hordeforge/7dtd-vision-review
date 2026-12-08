@@ -44,7 +44,7 @@ def main(argv: list[str]) -> int:
     sys.path.insert(0, str(root / "scripts"))
     # The sibling checkout is a runtime argument, so no stub can exist for it;
     # its three callables are used exactly as playtest_run declares them.
-    import playtest_run  # type: ignore[import-not-found]
+    import playtest_run
 
     if command == "game":
         print(playtest_run.client_game_dir() or "")
