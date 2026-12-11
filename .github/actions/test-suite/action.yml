@@ -45,7 +45,7 @@ runs:
       shell: bash
     # The core has no runtime dependencies; `uv sync --locked` resolves from
     # the committed uv.lock, verifies its hashes, and brings the dev group
-    # (ruff, mypy) that `make check` needs.
+    # (ruff, ty) that `make check` needs.
     - run: uv sync --locked --python "$UV_PYTHON"
       shell: bash
     - run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
