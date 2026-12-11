@@ -22,7 +22,7 @@ While iterating, run one module or one test instead of the whole suite:
 `make test TEST='-k NAME'`. It goes through the same interpreter and locked
 environment as the full run.
 
-The dev group in `pyproject.toml` (ruff, mypy, pytest, coverage, hypothesis,
+The dev group in `pyproject.toml` (ruff, ty, pytest, coverage, hypothesis,
 setuptools) is exact pins, the same versions `uv.lock` resolves. A range
 there lets a lock-less install pick a newer major and disagree with CI;
 bump the pin and regenerate the lock together:

@@ -106,7 +106,7 @@ def test_readme_installs_the_newest_released_wheel() -> None:
 
 
 def test_dev_dependencies_are_exact_pins_matching_the_lock() -> None:
-    # A range here lets a lock-less install pick a newer major; ruff/mypy
+    # A range here lets a lock-less install pick a newer major; ruff/ty
     # verdicts and the suite itself then disagree with CI. Every tool in
     # the dev group, and the build backend, is one exact version.
     manifest = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))

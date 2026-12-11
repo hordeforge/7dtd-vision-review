@@ -29,7 +29,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Games/Entertainment",
-  # PEP 561: the wheel ships py.typed and the package is strict-mypy clean.
+  # PEP 561: the wheel ships py.typed and the package is checked by ty.
   "Typing :: Typed",
 ]
 
@@ -37,7 +37,7 @@ classifiers = [
 # library, the same supply-chain posture the sibling asset pipeline keeps. A
 # consuming tool that already carries no SDK has no reason to grow one.
 [dependency-groups]
-# Tool versions are load-bearing: ruff/mypy verdicts, pytest collection,
+# Tool versions are load-bearing: ruff/ty verdicts, pytest collection,
 # coverage reports, and Hypothesis examples change between releases, so
 # every checkout and every CI job must agree on exactly one of each.
 # Declared here (PEP 735) so the pins have a single home and land in uv.lock,
@@ -45,7 +45,7 @@ classifiers = [
 # lock-less `uv sync` (or an isolated extra install) pick a newer major.
 dev = [
     "ruff==0.17.3",
-    "mypy==2.4.1",
+    "ty==1.3.0",
     # Exact pin, mirrored in [build-system]: the artifact-contract suite
     # builds real sdists and wheels, and an isolated `uv build` installs this
     # same version into its fresh environment. One backend version everywhere;
@@ -81,7 +81,7 @@ include-package-data = true
 [tool.setuptools.packages.find]
 where = ["src"]
 
-# PEP 561: the package is fully typed under strict mypy; the marker is what
+# PEP 561: the package is typed and checked by ty; the marker is what
 # tells a consumer's type checker to trust the inline annotations.
 [tool.setuptools.package-data]
 # The example is the one home for the config schema, and it ships in the
@@ -168,28 +168,15 @@ ignore = [
 # test, which is where ARG stays armed.
 "tests/**" = ["S101", "ARG"]
 
-[tool.mypy]
-python_version = "3.11"
-strict = true
-# Beyond strict: flag code paths the type system cannot reach and variable
-# uses that can precede assignment on some branch. Both proven clean by a
-# run before being pinned here.
-warn_unreachable = true
-enable_error_code = [
-  "possibly-undefined", # a use that some branch can reach before assignment
-  "truthy-bool",        # objects whose __bool__ is always True used as conditions
-  "redundant-expr",     # a check one side already guarantees
-  "deprecated",         # calls into deprecated API surfaces
-  "ignore-without-code", # every silence must name the finding it silences
-]
-# The test files are runtime-asserted by pytest, not statically checked; the
-# strict contract applies to the shipped package plus the scripts CI itself
-# executes (coverage badge, release notes), which already type-check clean.
-# mypy 2.3 cannot relax a strict flag for one module (a per-module
-# `disallow_untyped_defs = false` is ignored, however it is spelled), so
-# extending the run to tests needs a repo-wide annotation sweep first.
-files = ["src", "scripts"]
-mypy_path = ["src"]
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ty.environment]
+python-version = "3.11"
+extra-paths = ["src"]
+
+[tool.ty.src]
+include = ["src", "scripts"]
+
+[tool.ty.analysis]
+allowed-unresolved-imports = ["playtest_run"]

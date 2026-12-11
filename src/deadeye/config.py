@@ -225,7 +225,7 @@ def _user_config_dir() -> Path:
     xdg = os.environ.get("XDG_CONFIG_HOME", "").strip()
     if xdg:
         return Path(xdg).expanduser() / "deadeye"
-    # Read through a name rather than comparing sys.platform directly: mypy
+    # Read through a name rather than comparing sys.platform directly: ty
     # types the literal per platform, so on a macOS leg the last return is
     # unreachable and on a Linux leg the darwin one is, and the platform slice
     # of CI fails on the branch the other platform would have taken.
