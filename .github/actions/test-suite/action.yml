@@ -26,7 +26,7 @@ runs:
         # preview flag, or writes a lock revision this tree cannot read, breaks
         # the build with nothing in the repository having changed. The version
         # is the one `[tool.uv] required-version` names as the floor; bump both.
-        version: "0.12.13"
+        version: "0.14.0"
 
     # UV_PYTHON reaches both `uv sync` and the `uv run` inside the Makefile.
     # Without it, `uv run` would re-read .python-version (3.13) and replace the

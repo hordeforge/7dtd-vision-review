@@ -23,6 +23,10 @@ required (`CONTRIBUTING.md`, "Changing a contract").
 
 ## [Unreleased]
 
+### Changed
+
+- The pinned uv is 0.14.0 (was 0.12.13).
+
 ## [0.3.0] - 2026-10-25
 
 ### Fixed

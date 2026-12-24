@@ -59,7 +59,7 @@ jobs:
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
         with:
           enable-cache: true
-          version: "0.12.13"
+          version: "0.14.0"
       - run: uv sync --locked
       - run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - run: make badge BADGE="$RUNNER_TEMP/coverage.svg"

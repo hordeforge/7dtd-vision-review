@@ -64,7 +64,7 @@ dev = [
 # `.github/actions/test-suite`; this floor is what stops an older uv on a
 # contributor's machine from re-resolving the lock into something else, or
 # failing on a flag it never had, halfway through a release.
-required-version = ">=0.12.13"
+required-version = ">=0.14.0"
 
 [project.scripts]
 deadeye = "deadeye.cli:main"
