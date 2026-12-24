@@ -54,12 +54,12 @@ endif
 ifeq ($(UV_PRESENT),yes)
 PYTHON := uv run --locked $(UV_INTERPRETER) python3
 RUFF := uv run --locked $(UV_INTERPRETER) ruff
-TY := uv run --locked $(UV_INTERPRETER) ty
+TYPECHECK := uv check --locked --preview-features check-command $(UV_INTERPRETER)
 DEADEYE := uv run --locked $(UV_INTERPRETER) deadeye
 else
 PYTHON := python3
 RUFF := $(shell command -v ruff >/dev/null 2>&1 && echo ruff)
-TY := $(shell command -v ty >/dev/null 2>&1 && echo ty)
+TYPECHECK := $(shell command -v ty >/dev/null 2>&1 && echo ty check)
 DEADEYE := env PYTHONPATH=src $(PYTHON) -m deadeye
 endif
 
@@ -118,17 +118,17 @@ else
 endif
 
 typecheck:
-ifdef TY
-	$(TY) check src scripts
+ifdef TYPECHECK
+	$(TYPECHECK)
 else
 	@if [ -n "$${CI:-}" ]; then \
-		echo "ERROR: CI requires ty; run scripts/bootstrap or: uv tool install ty==1.3.0" >&2; \
+		echo "ERROR: CI requires ty; run scripts/bootstrap or: uv tool install ty==1.5.0" >&2; \
 		exit 1; \
 	else \
 		echo "WARNING: ty not installed; type checking did NOT run." >&2; \
 		echo "         CI installs ty and fails without it, so a green local run" >&2; \
 		echo "         here can still fail the push. Install it:" >&2; \
-		echo "           scripts/bootstrap   (or: uv tool install ty==1.3.0)" >&2; \
+		echo "           scripts/bootstrap   (or: uv tool install ty==1.5.0)" >&2; \
 	fi
 endif
 

@@ -26,6 +26,8 @@ required (`CONTRIBUTING.md`, "Changing a contract").
 ### Changed
 
 - The pinned uv is 0.14.0 (was 0.12.13).
+- `make typecheck` runs `uv check`, which uses the pinned ty, now 1.5.0. ruff is
+  pinned to 0.17.8.
 
 ## [0.3.0] - 2026-10-25
 

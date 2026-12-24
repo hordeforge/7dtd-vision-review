@@ -44,8 +44,8 @@ classifiers = [
 # which `uv sync --locked` verifies on every install. Ranges would let a
 # lock-less `uv sync` (or an isolated extra install) pick a newer major.
 dev = [
-    "ruff==0.17.7",
-    "ty==1.4.0",
+    "ruff==0.17.8",
+    "ty==1.5.0",
     # Exact pin, mirrored in [build-system]: the artifact-contract suite
     # builds real sdists and wheels, and an isolated `uv build` installs this
     # same version into its fresh environment. One backend version everywhere;
